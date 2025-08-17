@@ -1,0 +1,198 @@
+1. Donation Management System (Console-Based):
+A simple app where users can input donation details.
+
+DonationApp.java:
+
+import java.util.ArrayList;
+import java.util.Scanner;
+class Donation {
+    String donorName;
+    String itemType;
+    int quantity;
+ Donation(String donorName, String itemType, int quantity) {
+        this.donorName = donorName;
+        this.itemType = itemType;
+        this.quantity = quantity;
+    }
+
+    @Override
+    public String toString() {
+        return donorName + " donated " + quantity + " of " + itemType;
+    }
+}
+
+public class DonationApp {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<Donation> donations = new ArrayList<>();
+
+        while (true) {
+            System.out.println("\n--- Donation Management ---");
+            System.out.print("Enter donor name: ");
+            String name = scanner.nextLine();
+
+            System.out.print("Enter item type (e.g., clothes, food): ");
+            String item = scanner.nextLine();
+
+            System.out.print("Enter quantity: ");
+            int qty = Integer.parseInt(scanner.nextLine());
+
+            donations.add(new Donation(name, item, qty));
+
+            System.out.print("Add another donation? (yes/no): ");
+            if (!scanner.nextLine().equalsIgnoreCase("yes")) {
+                break;
+            }
+        }
+
+        System.out.println("\n--- Donation List ---");
+        for (Donation d : donations) {
+            System.out.println(d);
+        }
+
+        scanner.close();
+    }
+}
+
+Output:
+--- Donation Management ---
+Enter donor name: Alice
+Enter item type (e.g., clothes, food): Clothes
+Enter quantity: 5
+Add another donation? (yes/no): yes
+
+--- Donation Management ---
+Enter donor name: Bob
+Enter item type (e.g., clothes, food): Food
+Enter quantity: 10
+Add another donation? (yes/no): no
+
+2. Simple Waste Classification App:
+Takes an item and classifies whether it is recyclable.
+
+WasteClassifier.java:
+
+import java.util.Scanner;
+public class WasteClassifier {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter item name to classify: ");
+        String item = scanner.nextLine().toLowerCase();
+
+        if (item.contains("plastic") || item.contains("paper") || item.contains("glass")) {
+            System.out.println("Recyclable waste.");
+        } else if (item.contains("food") || item.contains("vegetable")) {
+            System.out.println("Organic waste.");
+        } else {
+            System.out.println("Non-recyclable waste.");
+        }
+
+        scanner.close();
+    }
+}
+Output:
+Enter item name to classify: plastic bottle
+Recyclable waste.
+
+3. Simple To-Do List App:
+Demonstrates basic data structures and console I/O.
+
+TodoApp.java:
+
+import java.util.*;
+public class TodoApp {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<String> tasks = new ArrayList<>();
+
+        while (true) {
+            System.out.println("\n--- TO-DO LIST ---");
+            System.out.println("1. Add Task\n2. View Tasks\n3. Remove Task\n4. Exit");
+            System.out.print("Choose an option: ");
+            int choice = Integer.parseInt(scanner.nextLine());
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter new task: ");
+                    tasks.add(scanner.nextLine());
+                    break;
+                case 2:
+                    System.out.println("Tasks:");
+                    for (int i = 0; i < tasks.size(); i++) {
+                        System.out.println((i + 1) + ". " + tasks.get(i));
+                    }
+                    break;
+                case 3:
+                    System.out.print("Enter task number to remove: ");
+                    int removeIndex = Integer.parseInt(scanner.nextLine()) - 1;
+                    if (removeIndex >= 0 && removeIndex < tasks.size()) {
+                        tasks.remove(removeIndex);
+                        System.out.println("Task removed.");
+                    } else {
+                        System.out.println("Invalid index.");
+                    }
+                    break;
+                case 4:
+                    System.out.println("Exiting...");
+                    scanner.close();
+                    return;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
+    }
+}
+Output:
+Step 1: Launches the app
+--- TO-DO LIST ---
+1. Add Task
+2. View Tasks
+3. Remove Task
+4. Exit
+Choose an option: 1
+Enter new task: Buy groceries
+Step 2: Adds another task
+--- TO-DO LIST ---
+1. Add Task
+2. View Tasks
+3. Remove Task
+4. Exit
+Choose an option: 1
+Enter new task: Call the doctor
+Step 3: View all tasks
+--- TO-DO LIST ---
+1. Add Task
+2. View Tasks
+3. Remove Task
+4. Exit
+Choose an option: 2
+Tasks:
+1. Buy groceries
+2. Call the doctor
+
+ Step 4: Remove a task
+--- TO-DO LIST ---
+1. Add Task
+2. View Tasks
+3. Remove Task
+4. Exit
+Choose an option: 3
+Enter task number to remove: 1
+Task removed.
+Step 5: View remaining tasks
+--- TO-DO LIST ---
+1. Add Task
+2. View Tasks
+3. Remove Task
+4. Exit
+Choose an option: 2
+Tasks:
+1. Call the doctor
+Step 6: Exit
+--- TO-DO LIST ---
+1. Add Task
+2. View Tasks
+3. Remove Task
+4. Exit
+Choose an option: 4
+Exiting...
